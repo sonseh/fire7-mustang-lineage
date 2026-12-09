@@ -4,30 +4,35 @@
 
 **Unofficial LineageOS 24.0 (Android 17)** for the Amazon Fire 7 2019 (9th generation, codename mustang). The builds are in the **Releases** of this repository.
 
-**These are test builds. They have not been run on a Fire 7 yet.** The first ones may not boot. Install them only if you can go back with a TWRP backup.
+**These are test builds.** Test build m5 booted fully on a tester's Fire 7, and most of the hardware works (see Status). Install them only if you can go back with a TWRP backup.
 
 This port is based on the [LineageOS 24.0 port for the Fire HD 8 2018 (karnak)](https://github.com/sonseh/fire-hd8-karnak-lineage), which has the same chip (MediaTek MT8163), the same kernel base and the same generation of Fire OS blobs. The mustang hardware parts (panel, touch, cameras, thermal table, device trees) come from GuestyMC's LineageOS 18.1 port and Amazon's Fire 7 source release.
 
 ## Status
 
-Nothing is confirmed on a device yet. Things to watch:
+TNTMusic5757 tested m5 (2026-12-09) on a Fire 7 and reported the results in the XDA thread (posts #23 and #24).
 
-- The Fire 7 has only **1 GB of RAM**. Android 17 may be slow, and apps may be closed often.
-- The **microphone** does not work in the 18.1 port either. The karnak build fixed a related audio routing problem, so it may work here, but it is not known.
-- The vendor blobs come from Fire OS 7.3.2.9 for the Fire 7. Twelve of them (Wi-Fi and Bluetooth kernel modules, display composer, video codecs) are the karnak ones, because they have to match the kernel. See the release notes.
+- **Works on m5:** boot and setup, display and touch, audio playback, video playback up to 720p, microphone, camera, Wi-Fi, Bluetooth and Bluetooth audio, USB data and charging, and the accelerometer. The system animations were mostly smooth, which points to working graphics acceleration.
+- **Did not work on m5:** apps that need more than about 300 MB of RAM were closed. The cause was a low memory killer setting copied from the karnak port. m6 fixes it, but nobody has tried m6 on a tablet yet.
+- **Not tested yet:** Bluetooth keyboard and mouse. Anything not listed here is unknown.
+
+Other things to know:
+
+- The Fire 7 has only **1 GB of RAM**, so Android 17 is slow on it. The first boot took 3 to 4 minutes; later boots are faster.
+- The vendor blobs come from Fire OS 7.3.2.9 for the Fire 7, including the Wi-Fi and Bluetooth kernel modules. Six display and video libraries are the karnak ones, because they have to match the kernel's drivers. See the release notes.
 - Google Play services are not included.
 
 ## Before you install
 
 - You need an **unlocked bootloader and TWRP** (amonet for mustang, see the Fire 7 2019 unlock thread on XDA). This repository has no unlock tools and no TWRP.
 - **Make a TWRP backup first** (Boot, System, Vendor and Data), and copy it to a PC. That is the way back if a test build does not boot.
-- Coming from Fire OS or another ROM, you **must wipe your data**. Copy important files to a PC first.
+- Coming from Fire OS or another ROM, you **must wipe your data**. Copy important files to a PC first. Coming from Fire OS, use **Wipe → Format Data**: Fire OS encrypts the data partition, and LineageOS cannot mount it otherwise. Format Data also erases internal storage.
 - These are unofficial builds signed with the AOSP test-keys. Use them at your own risk.
 
 ## Install
 
 1. Boot into TWRP and make the backup above.
-2. In **Wipe → Advanced Wipe**, wipe Dalvik/ART Cache, Cache and Data.
+2. In **Wipe → Advanced Wipe**, wipe Dalvik/ART Cache, Cache and Data. Coming from Fire OS, use **Wipe → Format Data** instead (see above).
 3. Copy the ROM zip to the tablet and install it with **Install**. Or turn on **Advanced → ADB Sideload** and run `adb sideload lineage-24.0-<date>-UNOFFICIAL-mustang.zip` on the PC.
 4. **Reboot → System**. The first boot can take 5 to 10 minutes.
 
