@@ -44,7 +44,7 @@ To go from one build to a newer one, install the newer zip in TWRP the same way,
 
 ## adb
 
-- **Release builds:** USB debugging is off by default. If you need it, turn it on in **Settings → System → Developer options** (tap **Build number** in **About tablet** 7 times first). Each computer has to be allowed on the tablet, and `adb root` is not available.
+- **Release builds:** USB debugging is off by default. If you need it, turn it on in **Settings → System → Developer options** (tap **Build number** in **About tablet** 7 times first). Each computer has to be allowed on the tablet. Rooted debugging (`adb root`) is off as well; it can be turned on in Developer options, as on official LineageOS builds.
 - **Test builds** are debug builds, so problems can be read out even when the screen stays black: adb is on from the start and **accepts any computer without asking**, and `adb root` works. Do not use a test build as your daily tablet, and do not connect it to computers you do not trust.
 
 ## Sending logs
