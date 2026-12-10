@@ -4,17 +4,17 @@
 
 **Unofficial LineageOS 24.0 (Android 17)** for the Amazon Fire 7 2019 (9th generation, codename mustang). The builds are in the **Releases** of this repository.
 
-**These are test builds.** Test build m5 booted fully on a tester's Fire 7, and most of the hardware works (see Status). Install them only if you can go back with a TWRP backup.
+**Release builds** are the ones marked **Latest** in the Releases; the first one is 24.0-20261210. The test builds m2 to m6 are pre-releases. Test builds m5 and m6 booted fully on a tester's Fire 7, and most of the hardware works (see Status). Install a build only if you can go back with a TWRP backup.
 
 This port is based on the [LineageOS 24.0 port for the Fire HD 8 2018 (karnak)](https://github.com/sonseh/fire-hd8-karnak-lineage), which has the same chip (MediaTek MT8163), the same kernel base and the same generation of Fire OS blobs. The mustang hardware parts (panel, touch, cameras, thermal table, device trees) come from GuestyMC's LineageOS 18.1 port and Amazon's Fire 7 source release.
 
 ## Status
 
-TNTMusic5757 tested m5 (2026-12-09) on a Fire 7 and reported the results in the XDA thread (posts #23 and #24).
+TNTMusic5757 tested the test builds m5 and m6 on a Fire 7 and reported the results in the XDA thread (posts #23, #24 and #27).
 
-- **Works on m5:** boot and setup, display and touch, audio playback, video playback up to 720p, microphone, camera, Wi-Fi, Bluetooth and Bluetooth audio, USB data and charging, and the accelerometer. The system animations were mostly smooth, which points to working graphics acceleration.
-- **Did not work on m5:** apps that need more than about 300 MB of RAM were closed. The cause was a low memory killer setting copied from the karnak port. m6 fixes it, but nobody has tried m6 on a tablet yet.
-- **Not tested yet:** Bluetooth keyboard and mouse. Anything not listed here is unknown.
+- **Works:** boot and setup, display and touch, audio playback, video playback up to 720p, microphone, camera, Wi-Fi, Bluetooth and Bluetooth audio, USB data and charging, and the accelerometer. The system animations were mostly smooth, which points to working graphics acceleration.
+- **Fixed in m6:** on m5, apps that need more than about 300 MB of RAM were closed, because of a low memory killer setting copied from the karnak port. On m6, apps stay open as long as there is memory for them. The release builds have the same fix.
+- **Not tested yet:** Bluetooth keyboard and mouse, and updates through the Updater. Anything not listed here is unknown.
 
 Other things to know:
 
@@ -25,7 +25,7 @@ Other things to know:
 ## Before you install
 
 - You need an **unlocked bootloader and TWRP** (amonet for mustang, see the Fire 7 2019 unlock thread on XDA). This repository has no unlock tools and no TWRP.
-- **Make a TWRP backup first** (Boot, System, Vendor and Data), and copy it to a PC. That is the way back if a test build does not boot.
+- **Make a TWRP backup first** (Boot, System, Vendor and Data), and copy it to a PC. That is the way back if a build does not boot.
 - Coming from Fire OS or another ROM, you **must wipe your data**. Copy important files to a PC first. Coming from Fire OS, use **Wipe → Format Data**: Fire OS encrypts the data partition, and LineageOS cannot mount it otherwise. Format Data also erases internal storage.
 - These are unofficial builds signed with the AOSP test-keys. Use them at your own risk.
 
@@ -38,23 +38,22 @@ Other things to know:
 
 The ROM zip writes only the boot, system and vendor partitions. TWRP (recovery) stays.
 
-Test builds have no OTA updates. Install a newer test build in TWRP the same way. Going from one test build to the next usually keeps your data; the release notes say when a wipe is needed.
+To go from one build to a newer one, install the newer zip in TWRP the same way, but without the wipe: all builds are signed with the same keys, so your data stays. The release notes say when a wipe is needed.
 
-## Test builds and adb
+**Updates:** release builds from 24.0-20261210 on check this repository's OTA list, so later releases will appear in **Settings → System → Updater**. Updating this way has not been tried on a Fire 7 yet. Test builds are not in the OTA list.
 
-The test builds are debug builds, so problems can be read out even when the screen stays black:
+## adb
 
-- adb is on from the start and **accepts any computer without asking**, and `adb root` works. Do not use a test build as your daily tablet, and do not connect it to computers you do not trust.
-- Later builds for daily use will have adb off by default, like the karnak releases.
+- **Release builds:** USB debugging is off by default. If you need it, turn it on in **Settings → System → Developer options** (tap **Build number** in **About tablet** 7 times first). Each computer has to be allowed on the tablet, and `adb root` is not available.
+- **Test builds** are debug builds, so problems can be read out even when the screen stays black: adb is on from the start and **accepts any computer without asking**, and `adb root` works. Do not use a test build as your daily tablet, and do not connect it to computers you do not trust.
 
 ## Sending logs
 
-If the tablet boots (or keeps restarting) and the PC sees it in `adb devices`:
+If the tablet boots (or keeps restarting) and the PC sees it in `adb devices` (on a release build, turn on USB debugging first):
 
 ```
-adb root
 adb logcat -b all -d > logcat.txt
-adb shell dmesg > dmesg.txt
+adb logcat -b kernel -d > kernel.txt
 adb shell getprop > props.txt
 ```
 
