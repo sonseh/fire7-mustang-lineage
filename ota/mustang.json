@@ -1,0 +1,17 @@
+[
+  {
+    "datetime": 1796860859,
+    "type": "unofficial",
+    "version": "24.0",
+    "files": [
+      {
+        "filename": "lineage-24.0-20261210-UNOFFICIAL-mustang.zip",
+        "sha256": "9a9c0a4aab749378402cba87c3f03763302e9be9faefbbb1a8f8285d7058a6cb",
+        "size": 831482887,
+        "url": "https://github.com/sonseh/fire7-mustang-lineage/releases/download/24.0-20261210/lineage-24.0-20261210-UNOFFICIAL-mustang.zip",
+        "os_patch_level": "2026-12-01",
+        "os_sdk_level": 37
+      }
+    ]
+  }
+]
