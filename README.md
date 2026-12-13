@@ -4,16 +4,17 @@
 
 **Unofficial LineageOS 24.0 (Android 17)** for the Amazon Fire 7 2019 (9th generation, codename mustang). The builds are in the **Releases** of this repository.
 
-**Release builds** are the ones marked **Latest** in the Releases: 24.0-20261210 was the first, and 24.0-20261212 is the newest. The test builds m2 to m6 and 24.0-20261211 are pre-releases. Test builds m5 and m6 booted fully on a tester's Fire 7, and most of the hardware works (see Status). Install a build only if you can go back with a TWRP backup.
+**Release builds** are the ones marked **Latest** in the Releases: 24.0-20261210 was the first, and 24.0-20261213 is the newest. The test builds m2 to m6 and 24.0-20261211 are pre-releases. Test builds m5 and m6 booted fully on a tester's Fire 7, and most of the hardware works (see Status). Install a build only if you can go back with a TWRP backup.
 
 This port is based on the [LineageOS 24.0 port for the Fire HD 8 2018 (karnak)](https://github.com/sonseh/fire-hd8-karnak-lineage), which has the same chip (MediaTek MT8163), the same kernel base and the same generation of Fire OS blobs. The mustang hardware parts (panel, touch, cameras, thermal table, device trees) come from GuestyMC's LineageOS 18.1 port and Amazon's Fire 7 source release.
 
 ## Status
 
-TNTMusic5757 tested the test builds m5 and m6 on a Fire 7 and reported the results in the XDA thread (posts #23, #24 and #27). The 24.0-20261211 pre-release also boots on the tester's Fire 7, and charging control and battery information work (post #4 in the Fire 7 thread).
+TNTMusic5757 tested the test builds m5 and m6 on a Fire 7 and reported the results in the XDA thread (posts #23, #24 and #27). The 24.0-20261211 pre-release also boots on the tester's Fire 7, and charging control and battery information work (post #4 in the Fire 7 thread). On 24.0-20261212, Bluetooth, file transfer (MTP), adb and 2.4 GHz Wi-Fi work, and videos and scrolling show no flashes (post #6).
 
 - **Works:** boot and setup, display and touch, audio playback, video playback up to 720p, microphone, camera, Wi-Fi, Bluetooth and Bluetooth audio, USB data and charging, and the accelerometer. The system animations were mostly smooth, which points to working graphics acceleration.
 - **Fixed in m6:** on m5, apps that need more than about 300 MB of RAM were closed, because of a low memory killer setting copied from the karnak port. On m6, apps stay open as long as there is memory for them. The release builds have the same fix.
+- **Fixed in 24.0-20261213:** the Updater could download and check an update but not install it (SELinux label of `/cache/recovery`). Wi-Fi networks that offer the PSK-SHA256 key type, as some routers do with PMF or in WPA2/WPA3 mixed mode, were refused, because the Fire OS Wi-Fi driver connects only with plain PSK or IEEE 802.1X. Neither fix has been tried on a Fire 7 yet.
 - **Not tested yet:** Bluetooth keyboard and mouse, and updates through the Updater. Anything not listed here is unknown.
 
 Other things to know:
@@ -40,7 +41,7 @@ The ROM zip writes only the boot, system and vendor partitions. TWRP (recovery) 
 
 To go from one build to a newer one, install the newer zip in TWRP the same way, but without the wipe: all builds are signed with the same keys, so your data stays. The release notes say when a wipe is needed.
 
-**Updates:** release builds from 24.0-20261210 on check this repository's OTA list, so later releases will appear in **Settings → System → Updater**. Updating this way has not been tried on a Fire 7 yet. Test builds are not in the OTA list. If you use **Install local update** instead, keep the screen on and stay in the Updater until “Update imported” appears: the import stops when the screen turns off or you leave the app.
+**Updates:** release builds from 24.0-20261210 on check this repository's OTA list, so later releases will appear in **Settings → System → Updater**. In 24.0-20261212 and older the Updater can fail at the install step, so install 24.0-20261213 in TWRP, or clear the cache partition in TWRP first (Wipe → Advanced Wipe, tick only Cache). Installing through the Updater has not been tried on a Fire 7 yet. Test builds are not in the OTA list. If you use **Install local update** instead, keep the screen on and stay in the Updater until “Update imported” appears: the import stops when the screen turns off or you leave the app.
 
 ## adb
 
