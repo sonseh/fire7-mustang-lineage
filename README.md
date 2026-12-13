@@ -14,7 +14,7 @@ TNTMusic5757 tested the test builds m5 and m6 on a Fire 7 and reported the resul
 
 - **Works:** boot and setup, display and touch, audio playback, video playback up to 720p, microphone, camera, Wi-Fi, Bluetooth and Bluetooth audio, USB data and charging, and the accelerometer. The system animations were mostly smooth, which points to working graphics acceleration.
 - **Fixed in m6:** on m5, apps that need more than about 300 MB of RAM were closed, because of a low memory killer setting copied from the karnak port. On m6, apps stay open as long as there is memory for them. The release builds have the same fix.
-- **Fixed in 24.0-20261213:** the Updater could download and check an update but not install it (SELinux label of `/cache/recovery`). Wi-Fi networks that offer the PSK-SHA256 key type, as some routers do with PMF or in WPA2/WPA3 mixed mode, were refused, because the Fire OS Wi-Fi driver connects only with plain PSK or IEEE 802.1X. Neither fix has been tried on a Fire 7 yet.
+- **Fixed in 24.0-20261213:** the Updater could download and check an update but not install it (SELinux label of `/cache/recovery`). The first upload of 24.0-20261213 (morning of 13 December) did not fix this; it was replaced the same evening by an upload that does. Updates also removed Google apps such as MindTheGapps, because TWRP 3.2.3 has no `/product`; installing the replacement upload already keeps them. Wi-Fi networks that offer the PSK-SHA256 key type, as some routers do with PMF or in WPA2/WPA3 mixed mode, were refused, because the Fire OS Wi-Fi driver connects only with plain PSK or IEEE 802.1X. None of these fixes has been tried on a Fire 7 yet. The Updater and Google apps fixes passed a test on the Fire HD 8 build with the same TWRP.
 - **Not tested yet:** Bluetooth keyboard and mouse, and updates through the Updater. Anything not listed here is unknown.
 
 Other things to know:
@@ -41,7 +41,7 @@ The ROM zip writes only the boot, system and vendor partitions. TWRP (recovery) 
 
 To go from one build to a newer one, install the newer zip in TWRP the same way, but without the wipe: all builds are signed with the same keys, so your data stays. The release notes say when a wipe is needed.
 
-**Updates:** release builds from 24.0-20261210 on check this repository's OTA list, so later releases will appear in **Settings → System → Updater**. In 24.0-20261212 and older the Updater can fail at the install step, so install 24.0-20261213 in TWRP, or clear the cache partition in TWRP first (Wipe → Advanced Wipe, tick only Cache). Installing through the Updater has not been tried on a Fire 7 yet. Test builds are not in the OTA list. If you use **Install local update** instead, keep the screen on and stay in the Updater until “Update imported” appears: the import stops when the screen turns off or you leave the app.
+**Updates:** release builds from 24.0-20261210 on check this repository's OTA list, so later releases will appear in **Settings → System → Updater**. In 24.0-20261212 and older, and in the first upload of 24.0-20261213, the Updater can fail at the install step, so install 24.0-20261213 in TWRP, or clear the cache partition in TWRP first (Wipe → Advanced Wipe, tick only Cache). Installing through the Updater has not been tried on a Fire 7 yet. Test builds are not in the OTA list. If you use **Install local update** instead, keep the screen on and stay in the Updater until “Update imported” appears: the import stops when the screen turns off or you leave the app.
 
 ## adb
 
